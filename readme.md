@@ -1,189 +1,91 @@
-# Scientific Calculator - PyQt5 Modern Edition (Detailed Documentation)
-This document explains every operation, the libraries used and why, and provides a guided walk-through of the codebase to help understand and extend the project.
-
-Project nameplate shown in the UI: PYTHON PROJECT BY SHANVI – UID 24BCS10058
+# Scientific Calculator — Project Case Study
 
 Overview
 --------
-- Desktop GUI built with PyQt5 for Windows/Linux/macOS.
-- Modern dark and light themes, rounded corners, subtle shadows.
-- Standard and scientific functions, memory keys, history panel, keyboard input, clipboard integration.
+This repository contains a compact Python-based scientific calculator application implemented with a focus on clarity, testability, and a modern desktop UI.
 
-Setup
------
-1) Install Python 3.8+ and select the interpreter in VS Code.
-2) Optional: create/activate a virtual environment.
-3) Install dependencies: pip install PyQt5
-4) Run: python main.py
+Note: Any personal nameplate previously included in the UI and earlier documentation has been removed. The application and this README no longer show the line "PYTHON PROJECT BY SHANVI – UID 24BCS10058".
 
-User Interface Overview
------------------------
-- Displays: Expression (editable) and Result (read-only), both right-aligned with large font.
-- Controls:
-  - Angle Mode dropdown: Degree or Radian.
-  - Theme button: toggles between modern_dark and modern_light.
-  - AC button: clears expression and result.
-- Memory row: MC, MR, M+, M-.
-- Scientific button rows: sin, cos, tan, asin, acos, atan, log, ln, sqrt, x^y, exp, factorial, π, e, (, ), %, Back.
-- Basic button rows: digits 0–9, ., +, −, ×, ÷, =.
-- History panel: lists last 10 calculations; double-click an entry to reuse its expression. Clear History button empties the list.
-- Status bar: displays success messages and errors.
+Highlights
+----------
+- Desktop GUI (PyQt5/PySide compatible)
+- Standard + scientific operations (trig, logs, powers, roots, factorial)
+- Keyboard support, history, memory operations, clipboard shortcuts
+- Two theme blocks in `style.qss` (modern_dark and modern_light)
 
-Expressions and Operators
--------------------------
-Basic arithmetic
-- + : Addition
-- − : Subtraction (keyboard '-' maps to this)
-- × : Multiplication (keyboard '*' displays as ×, evaluates as *)
-- ÷ : Division (keyboard '/' displays as ÷, evaluates as /)
-- % : Modulo (remainder). Example: 10 % 3 => 1
-- Parentheses: ( and ) for precedence control.
-- Decimals: . for floating-point numbers.
+Repository layout
+-----------------
+- `main.py` — application entry point and UI wiring
+- `style.qss` — stylesheet for theming and visual polish
+- `readme.md` — this document
 
-Power
-- ^ : Exponentiation (power). Internally translated to Python '**'.
-- Example: 2 ^ 3 => 8
+Design summary
+--------------
+- Separation of concerns: calculator logic is kept separate from UI code for easier testing and reuse.
+- Safe expression evaluation: user expressions are preprocessed and evaluated in a restricted namespace to reduce risk.
+- Theme-driven UI: visual changes are applied via `style.qss` so logic files remain untouched.
 
-Constants
-- π (or Π) : Pi ≈ 3.14159
-- e : Euler’s number ≈ 2.71828
+Prerequisites
+-------------
+- Python 3.8 or newer
+- (Optional) Virtual environment tooling: `venv` or similar
+- GUI backend: PyQt5 or PySide2/6 if the application is run with a Qt-based UI
 
-Trigonometric functions
-- sin(x), cos(x), tan(x) : Input x is interpreted using the current Angle Mode.
-- Degree mode: x is converted to radians internally (sin(radians(x))).
-- Radian mode: x is used directly.
-- Example: sin(30) in Degree mode => 0.5
+Clone and setup
+---------------
+1. Clone the repository:
 
-Inverse trigonometric functions
-- asin(x), acos(x), atan(x) : Return the angle.
-- Degree mode: return value is converted to degrees.
-- Radian mode: return value is in radians.
-- Example: asin(0.5) in Degree mode => 30
+   git clone https://github.com/RICH-KEED/SCIENTIFIC-CAL.git
+   cd "scientific cal"
 
-Logarithms and exponentials
-- log(x) : Base-10 logarithm (math.log10). Requires x > 0.
-- ln(x) : Natural logarithm (math.log). Requires x > 0.
-- exp(x) : e^x (math.exp).
+2. (Recommended) Create a virtual environment and activate it on Windows PowerShell:
 
-Roots and factorial
-- sqrt(x) : Square root. Requires x ≥ 0.
-- factorial(x) : Factorial of integer part of x; uses math.factorial(int(x)). Valid for non-negative integers.
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
 
-Error handling
-- Domain errors (like ln(0), sqrt(-1)) show a dialog and a status bar message.
-- Syntax errors are caught and reported without crashing.
+3. Install dependencies (if you add any):
 
-Memory operations
-- MC : Clears memory (sets to 0).
-- MR : Inserts the stored memory value into the current expression.
-- M+ : Adds current result to memory.
-- M- : Subtracts current result from memory.
+   pip install -r requirements.txt
 
-History
-- Stores up to 10 entries of the form 'expression = result'.
-- Oldest entries are removed when the limit is exceeded.
-- Double-click an entry to load its expression into the input.
+   Note: This project keeps dependencies minimal. If you use the GUI, install PyQt5 explicitly:
 
-Keyboard and Clipboard
-- Enter/Return : Evaluate (same as =).
-- Backspace : Delete one character from expression.
-- Esc : Clear both displays.
-- Ctrl+C : Copy result to clipboard.
-- Ctrl+V : Paste clipboard text into expression.
-- Keyboard '*' and '/' map to × and ÷ for display, but evaluate as multiplication/division.
+   pip install PyQt5
 
-Libraries Used and Why
-----------------------
-Python standard library
-- sys : Application management, handles command-line arguments, and clean exit.
-- math : Accurate scientific computations (trigonometric, logarithmic, exponential, factorial, constants).
+Run the app
+-----------
+From the project root, run:
 
-PyQt5
-- QtCore.Qt : Provides keyboard modifiers/keys and alignment constants used in the UI.
-- QtGui.QFont, QKeySequence : Font styling and standard shortcuts (Ctrl+C/Ctrl+V).
-- QtWidgets : Main GUI components:
-  - QApplication : Application event loop.
-  - QMainWindow : Main window container with status bar and central widget.
-  - QWidget, QFrame : Containers for layouts and visual grouping.
-  - QLineEdit : Expression and result displays.
-  - QPushButton : All calculator buttons.
-  - QLabel : Nameplate and labels.
-  - QListWidget : History list.
-  - QGridLayout, QVBoxLayout, QHBoxLayout : Layout management for button grids and panels.
-  - QComboBox : Angle mode control.
-  - QAction, QMenuBar, QStatusBar : Shortcuts and status messages.
-  - QMessageBox : User-friendly error dialogs.
-  - QGraphicsDropShadowEffect : Adds subtle shadows for modern feel.
+   python main.py
 
-Style Sheets (QSS)
-- The application loads styles from style.qss with two sections tagged as '# THEME: modern_dark' and '# THEME: modern_light'.
-- Rounded corners (border-radius), hover/pressed states, and color schemes provide modern aesthetics.
-- If style.qss is missing, built-in minimal styles are applied.
+If the application window does not appear, verify that a Qt backend (PyQt5 or PySide) is installed and that your virtual environment is active.
 
-Code Walk-through
-------------------
-File: main.py
-- SafeEvaluator: Encapsulates expression evaluation safely.
-  - set_angle_mode(mode) : Switches Degree/Radian behavior.
-  - _wrap_trig() : Wraps trig functions to convert inputs or outputs depending on angle mode.
-  - names() : Exposes allowed math functions/constants to the evaluator (no __builtins__).
-  - preprocess(expr) : Replaces UI symbols (×, ÷, ^, π/Π) with Python-friendly tokens.
-  - eval(expr) : Compiles and evaluates with a restricted namespace; raises exceptions to be handled by UI.
-- load_qss_theme(theme_name) : Reads style.qss and extracts the selected theme block; falls back to built-ins.
-- CalculatorWindow(QMainWindow): Builds and wires the GUI.
-  - Displays: expression_edit (editable) and result_edit (read-only).
-  - Controls: angle mode combo, theme toggle, AC.
-  - Memory row: MC/MR/M+/M- with handlers updating an internal memory float.
-  - Buttons grid: scientific and basic rows; functions auto-insert '('.
-  - Nameplate: bottom label with required text and accent color.
-  - History panel: QListWidget storing last 10 entries; double-click inserts expression.
-  - Status bar: transient messages and error reporting.
-  - Shortcuts: copy/paste actions bound to standard key sequences.
-  - apply_theme() : Loads QSS and updates toggle label.
-  - on_button(t) : Interprets button text, maps symbols, inserts into expression, or triggers evaluation.
-  - on_equals() : Preprocess/evaluate and record history; errors shown via show_error().
-  - keyPressEvent(e) : Keyboard handling (Enter/Escape/Backspace/typing).
-  - show_error(msg) : Status bar + QMessageBox for user-friendly feedback.
-- main(): Creates QApplication, shows the window, enters event loop.
-
-File: style.qss
-- Contains two complete themes for dark and light modes with modern visuals.
-- You can tweak colors, border radii, and hover/pressed states freely.
-
-Design Choices and Safeguards
------------------------------
-- Safe evaluation: eval() is limited to a curated namespace; __builtins__ are disabled to prevent unsafe access.
-- Preprocessing phase ensures user-friendly symbols (×, ÷, ^, π) translate into correct Python/math operations.
-- Angle mode consistency: inputs for sin/cos/tan are interpreted per mode; inverse trig outputs are converted back to the selected mode.
-- Error messages are visible yet unobtrusive; dialogs prevent silent failures.
-- History cap keeps the UI uncluttered and responsive.
-
-Extending the Calculator
-------------------------
-- Add functions: include mapping in SafeEvaluator.names() and, if needed, wrap in _wrap_trig().
-- Add buttons: extend the sci_rows/basic_rows lists and wire in on_button().
-- Add themes: create new QSS section labeled '# THEME: your_theme' and update apply_theme() to select it.
-- Add angle options: extend the combo box and adjust conversions accordingly.
-
-Examples
---------
-- sin(45) in Degree mode => 0.707106...
-- ln(e) => 1
-- 3 × (2 + 5) => 21
-- 2 ^ 5 => 32
-- sqrt(16) => 4
-- factorial(5) => 120
+Usage notes
+-----------
+- Angle mode: switch between Degree and Radian for trigonometric functions.
+- History: the app stores recent calculations; double-click an entry to reuse it.
+- Memory: MC/MR/M+/M- behave as standard calculator memory controls.
+- Input symbols: × and ÷ are shown in the UI but evaluated as `*` and `/` respectively.
 
 Troubleshooting
 ---------------
-- If PyQt5 is not found, install with: pip install PyQt5 (ensure correct interpreter/venv).
-- Keyboard '*' and '/' appear as × and ÷ respectively; this is expected and purely cosmetic.
-- Domain errors: check your inputs (e.g., log requires x > 0).
+- Missing PyQt5 error: run `pip install PyQt5` in your active environment.
+- PowerShell script policy blocking activation: run the recommended activation command for your shell or consult Microsoft docs on execution policies.
 
-Credits
--------
-- Project by Shanvi (UID 24BCS10058).
+Contributing
+------------
+1. Fork the repository.
+2. Create a branch for your feature/fix.
+3. Run and test your changes locally.
+4. Open a pull request with a clear description.
 
 License
 -------
-Educational use.
+This repository is provided for educational and demonstration purposes. Add or update a LICENSE file if you plan to publish or distribute.
+
+Contact
+-------
+Open an issue or supply a pull request for questions, fixes, or enhancements.
+
+---
+
+End of case study README
