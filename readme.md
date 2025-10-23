@@ -174,7 +174,7 @@ What I can do next for you
 
 Tell me which of the above you want and I'll do it immediately.
 
-*** End Layman Case Study
+
 
 
 
