@@ -1,4 +1,4 @@
-*** Begin Expanded Case Study — Implementation Details & Deep Dive
+
 
 # Project: Scientific Calculator — Case Study (expanded)
 
